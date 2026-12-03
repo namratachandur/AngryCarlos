@@ -1,0 +1,139 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    background: linear-gradient(160deg, #1a0f2e 0%, #0a0820 60%, #02030a 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    color: #e0e6ff;
+}
+
+.game-container { 
+    display: flex; 
+    gap: 30px; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+}
+        
+.main-area { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+}
+        
+canvas#gameCanvas {
+    border: 3px solid #b388ff;
+    background: #0a0820;
+    display: block;
+    image-rendering: pixelated;
+    box-shadow: 0 0 40px rgba(179, 136, 255, 0.35);
+    border-radius: 4px;
+}
+
+.controls {
+    color: #e0e6ff;
+    text-align: center;
+    font-size: 12px;
+    background: rgba(179, 136, 255, 0.08);
+    padding: 12px;
+    border: 2px solid #b388ff;
+    border-radius: 4px;
+    line-height: 1.7;
+}
+        
+.controls p { 
+    margin: 4px 0; 
+}
+        
+.sidebar { 
+    color: #e0e6ff; 
+    min-width: 200px; 
+}
+        
+.info-box {
+    background: rgba(179, 136, 255, 0.08);
+    border: 2px solid #ff5e94;
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+}
+        
+.info-label {
+    font-size: 12px;
+    color: #ff5e94;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+        
+.info-value { 
+    font-size: 28px; 
+    font-weight: bold; 
+    color: #ffd86b; 
+}
+        
+.next-piece {
+    background: rgba(179, 136, 255, 0.08);
+    border: 2px solid #ff5e94;
+    padding: 14px;
+    text-align: center;
+    border-radius: 4px;
+    margin-bottom: 18px;
+}
+        
+canvas#nextPiece {
+    display: block;
+    margin: 10px auto;
+    background: #0a0820;
+    border: 1px solid #4d3a7a;
+    border-radius: 3px;
+}
+        
+button {
+    width: 100%;
+    padding: 10px;
+    background: #ff5e94;
+    color: #02030a;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+    border-radius: 4px;
+    margin: 8px 0;
+    font-family: inherit;
+}
+        
+button:hover { 
+    background: #ffd86b; 
+}
+        
+.stats {
+    background: rgba(179, 136, 255, 0.08);
+    border: 2px solid #ff5e94;
+    padding: 12px;
+    border-radius: 4px;
+}
+        
+.stat-line { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 12px; 
+    margin: 6px 0; 
+}
+        
+.stat-label { 
+    color: #ff5e94; 
+    font-weight: bold; 
+}
+        
+.stat-value { 
+    color: #ffd86b; 
+}
