@@ -79,4 +79,20 @@ button {
     font-weight: bold;                              
     font-family: inherit;                             
     cursor: pointer;                                 
-}                                                    
+}
+
+.back-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 10px;
+    background: #ff5e94;
+    color: #02030a;
+    font-weight: bold;
+    font-family: inherit;
+}
+
+button:hover,
+.back-btn:hover {
+    background: #ffd86b;
+}
