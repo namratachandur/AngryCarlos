@@ -4,8 +4,4 @@ This website is a project our team made for CGT 141 at Purdue University. It has
 Each game has been modified to incorporate our professors picture in some way or another. 
 
 Contributors:
-Namrata Chandur - 
-Icie Saige Wright -
-Callum McGraw -
-Quincy -
-Vishnu Ramanujam -
+Namrata Chandur, Icie Saige Wright, Callum McGraw, Quincy, Vishnu 
