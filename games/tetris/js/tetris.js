@@ -38,7 +38,17 @@ const game = {
     celebY: 0,                                 
     celebVx: 4,                               
     celebVy: -8,                                
-    celebBounces: 0,                      
+    celebBounces: 0,   
+    
+    celebrationImg2: (() => {
+        const img = new Image();
+        img.src = 'carlos2.png';
+        return img;
+    })(),
+    celeb2X: 0,
+    celeb2Y: 0,
+    celeb2Vx: -5,
+    celeb2Vy: -7,
 
     init() {                                       
         this.ctx = this.canvas.getContext('2d');     
@@ -148,11 +158,18 @@ const game = {
 
     startCelebration() {                             
         this.celebrating = true;                        
-        this.celebBounces = 0;                         
+        this.celebBounces = 0;    
+        const imgSize = 80;
+
         this.celebX = this.canvas.width / 2 - 40;       
         this.celebY = this.canvas.height / 2 - 40;     
-        this.celebVx = (Math.random() > 0.5 ? 1 : -1) * 5; 
-        this.celebVy = -7;                         
+        this.celebVx = (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 4); 
+        this.celebVy = -(5 + Math.random() * 4);
+
+        this.celeb2X = this.canvas.width -imgSize - 20;       
+        this.celeb2Y = this.canvas.height / 2 - 40;     
+        this.celeb2Vx = -(3 + Math.random() * 4); 
+        this.celeb2Vy = -(5 + Math.random() * 4);
     },                                               
 
     move(dx) {                                       
@@ -226,36 +243,59 @@ const game = {
             }                                           
         }                                           
 
-        if (this.celebrating) {                  
-            this.celebX += this.celebVx;          
-            this.celebY += this.celebVy;             
-            this.celebVy += 0.4;                  
-            const imgSize = 80;                  
+        if (this.celebrating) {                        
+            const imgSize = 80;                       
 
-            if (this.celebX <= 0) {                  
-                this.celebX = 0;                      
-                this.celebVx *= -1;            
+            this.celebX += this.celebVx;              
+            this.celebY += this.celebVy;             
+            this.celebVy += 0.4;                      
+            if (this.celebX <= 0) {                    
+                this.celebX = 0;                       
+                this.celebVx = Math.abs(this.celebVx) * (0.85 + Math.random() * 0.35); 
             } else if (this.celebX + imgSize >= this.canvas.width) { 
                 this.celebX = this.canvas.width - imgSize; 
-                this.celebVx *= -1;         
-            }                                    
+                this.celebVx = -Math.abs(this.celebVx) * (0.85 + Math.random() * 0.35);
+            }
 
-            if (this.celebY <= 0) {                 
+            if (this.celebY <= 0) {                  
                 this.celebY = 0;                      
-                this.celebVy *= -0.8;          
-            } else if (this.celebY + imgSize >= this.canvas.height) {
+                this.celebVy *= -0.8;                  
+            } else if (this.celebY + imgSize >= this.canvas.height) { 
                 this.celebY = this.canvas.height - imgSize; 
-                this.celebVy *= -0.75;             
-                this.celebBounces++;             
-                if (this.celebBounces >= 4) {        
-                    this.celebrating = false;        
+                this.celebVy *= -0.75;                 
+                this.celebVx += (Math.random() - 0.5) * 3; 
+                this.celebBounces++;              
+                if (this.celebBounces >= 3) {         
+                    this.celebrating = false;      
                     this.lastDrop = Date.now();       
-                    this.spawn();                   
-                }                                    
-            }                                     
+                    this.spawn();                  
+                }
+            }
+
+            this.celeb2X += this.celeb2Vx;           
+            this.celeb2Y += this.celeb2Vy;           
+            this.celeb2Vy += 0.4;                  
+
+            if (this.celeb2X <= 0) {                 
+                this.celeb2X = 0;                 
+                this.celeb2Vx = Math.abs(this.celeb2Vx) * (0.85 + Math.random() * 0.35); 
+            } else if (this.celeb2X + imgSize >= this.canvas.width) { 
+                this.celeb2X = this.canvas.width - imgSize; 
+                this.celeb2Vx = -Math.abs(this.celeb2Vx) * (0.85 + Math.random() * 0.35); 
+            }
+
+            if (this.celeb2Y <= 0) {                 
+                this.celeb2Y = 0;                 
+                this.celeb2Vy *= -0.8;              
+            } else if (this.celeb2Y + imgSize >= this.canvas.height) { 
+                this.celeb2Y = this.canvas.height - imgSize; 
+                this.celeb2Vy *= -0.75;       
+                this.celeb2Vx += (Math.random() - 0.5) * 3; 
+            }
 
             this.ctx.drawImage(this.celebrationImg, this.celebX, this.celebY, imgSize, imgSize); 
-        } else if (this.current && !this.over) {      
+            this.ctx.drawImage(this.celebrationImg2, this.celeb2X, this.celeb2Y, imgSize, imgSize); 
+        } else if (this.current && !this.over) {
             this.drawPiece(this.ctx, this.current, this.current.x, this.current.y);
         }                                     
 
