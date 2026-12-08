@@ -12,12 +12,7 @@ body {
     max-width: 90%;
     height: auto;
     margin: 30px auto 10px auto;
-    position: 16px 40px;
-
-    background-color: rgba(10, 8, 32, 0.85);
-    border: 2px solid #00f0ff;
-    border-radius: 12px;
-    box-shadow: 0 0 20px rgba(0, 240, 255, 0.5);
+    padding: 0;
     
     display: flex;
     justify-content: center;
@@ -30,6 +25,10 @@ body {
     font-weight: bold;
     font-family: sans-serif;
     letter-spacing: 2px;
+    text-shadow: 
+        0 0 10px #ff00de,
+        0 0 20px #ff00de,
+        3px 3px 0px #000000;
 }
 
 /* Grid layout for the 5 games */
