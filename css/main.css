@@ -30,10 +30,6 @@ body {
     font-weight: bold;
     font-family: sans-serif;
     letter-spacing: 2px;
-    text-shadow: 
-        0 0 10px #ff00de,
-        0 0 20px #ff00de,
-        3px 3px 0px #000000,
 }
 
 /* Grid layout for the 5 games */
