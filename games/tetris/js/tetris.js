@@ -28,7 +28,7 @@ const game = {
     lastDrop: 0,                                
     particles: [],                                
 
-    celebrationImg: (() => {                  
+    celebrationImg: (() => {                  // Initiating Carlos 1
         const img = new Image();               
         img.src = 'carlos.jpeg';                
         return img;                             
@@ -40,7 +40,7 @@ const game = {
     celebVy: -8,                                
     celebBounces: 0,   
     
-    celebrationImg2: (() => {
+    celebrationImg2: (() => {                   // Initiating Carlos 2
         const img = new Image();
         img.src = 'carlos2.png';
         return img;
@@ -57,7 +57,7 @@ const game = {
         this.next = this.newPiece();        
         this.spawn();                               
         this.bindKeys();                       
-        this.blindTouch();                       
+        this.blindTouch();                       // To play on the phone
         this.lastDrop = Date.now();             
         this.loop();                                 
     },                                   
@@ -157,19 +157,19 @@ const game = {
     },                                               
 
     startCelebration() {                             
-        this.celebrating = true;                        
+        this.celebrating = true;                     // Make celebrating TRUE   
         this.celebBounces = 0;    
         const imgSize = 80;
 
         this.celebX = this.canvas.width / 2 - 40;       
         this.celebY = this.canvas.height / 2 - 40;     
-        this.celebVx = (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 4); 
-        this.celebVy = -(5 + Math.random() * 4);
+        this.celebVx = (Math.random() > 0.5 ? 1 : -1) * (3 + Math.random() * 4);           // Randomize x component for carlos 1
+        this.celebVy = -(5 + Math.random() * 4);                                           // Randomize x component for carlos 2
 
         this.celeb2X = this.canvas.width -imgSize - 20;       
         this.celeb2Y = this.canvas.height / 2 - 40;     
-        this.celeb2Vx = -(3 + Math.random() * 4); 
-        this.celeb2Vy = -(5 + Math.random() * 4);
+        this.celeb2Vx = -(3 + Math.random() * 4);                                         // Randomize x component for carlos 2
+        this.celeb2Vy = -(5 + Math.random() * 4);                                         // Randomize x component for carlos 2
     },                                               
 
     move(dx) {                                       
